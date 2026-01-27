@@ -49,11 +49,7 @@ public class VehicleController {
             HttpSession session,
             Model model) {
         // DEBUGGING: Print received parameters
-        System.out.println("Processing Add Vehicle Request:");
-        System.out.println("VehicleNumber: " + vehicleNumber);
-        System.out.println("Price: " + priceStr);
-        System.out.println("AccidentsHistory: " + accidentsHistory);
-        System.out.println("Image: " + (image != null ? image.getOriginalFilename() : "null"));
+        // Processing Add Vehicle Request
 
         User user = (User) session.getAttribute("currentUser");
         if (user == null || user.getRole() != User.Role.SELLER)

@@ -93,15 +93,15 @@ public class BuyerController {
             return "redirect:/login";
         }
 
-        System.out.println("DEBUG: Received feedback request. VehicleId: " + vehicleId + ", Rating: " + rating + ", Comment: " + comment);
+        // Feedback logic can be added here
 
         Vehicle vehicle = vehicleRepository.findById(vehicleId).orElse(null);
         if (vehicle != null && vehicle.getBuyer() != null && vehicle.getBuyer().getId().equals(user.getId())) {
              Feedback feedback = new Feedback(vehicle, user, rating, comment);
              feedbackRepository.save(feedback);
-             System.out.println("DEBUG: Feedback saved successfully for Vehicle ID: " + vehicleId);
+             // Feedback saved
         } else {
-             System.out.println("DEBUG: Feedback save FAILED. Vehicle null or buyer mismatch.");
+             // Feedback failed
         }
 
         return "redirect:/buyer/dashboard?success=FeedbackSubmitted";
