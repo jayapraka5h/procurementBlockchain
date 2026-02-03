@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: smart-vehicle-procurement
-    env: docker
-    plan: free
-    branch: main
-    numInstances: 1
-    healthCheckPath: /
