@@ -17,7 +17,7 @@ public class Vehicle {
     private String vehicleNumber;
 
     @Lob
-    @Column(columnDefinition = "BINARY VARYING") // Or just @Lob usually works with Postgres + Spring Boot
+    @Column(columnDefinition = "MEDIUMBLOB")
     private byte[] image;
 
     private String imageContentType;
@@ -28,7 +28,7 @@ public class Vehicle {
     private String accidentsHistory;
 
     @Lob
-    @Column(columnDefinition = "BINARY VARYING")
+    @Column(columnDefinition = "MEDIUMBLOB")
     private byte[] document;
 
     private String documentContentType;
